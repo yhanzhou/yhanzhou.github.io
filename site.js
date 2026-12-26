@@ -22,7 +22,6 @@ byId(id).insertAdjacentHTML('beforeend','<h2>Papers</h2>'+papers.slice(start,sta
 directions.forEach(([id])=>byId(id).insertAdjacentHTML('beforeend','<p><a href="#projects">← All projects</a></p>'))
 function route(){
 let id=location.hash.slice(1)
-if(id==='alit-news'){byId(id).open=true;id='events'}
 if(byId(id)?.tagName!=='SECTION')id='home'
 document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id)
 const active=directions.some(d=>d[0]===id)?'projects':id
@@ -32,5 +31,3 @@ window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route)
 route()
-const now=new Date()
-if(now>=new Date(2028,9,1))document.querySelector('.news').innerHTML='<a href="#events">Browse the events archive →</a>'
